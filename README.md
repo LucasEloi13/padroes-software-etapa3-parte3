@@ -4,7 +4,7 @@ Atividade de Padrões de Software (IFMA): locadora de jogos digitais com arquite
 
 ![Arquitetura hexagonal da locadora](docs/arquitetura/hexagono.svg)
 
-- `ROTEIRO.md`: roteiro da apresentação, em cerca de 8 minutos.
+- `ROTEIRO.md`: roteiro da apresentação, em 10 minutos, dividido entre duas pessoas.
 - `RESUMO.md`: explicação completa da arquitetura, das regras de negócio e dos padrões.
 - `docs/arquitetura/`: o hexágono acima e os diagramas C4 (contexto, containers, componentes, fluxos e implantação).
 
