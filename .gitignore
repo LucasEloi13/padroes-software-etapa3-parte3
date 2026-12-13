@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+*.db
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Structurizr (gerados ao abrir os diagramas)
+docs/arquitetura/.structurizr/
+docs/arquitetura/workspace.json
+
+# Editores
+.idea/
+*.iml
+.vscode/
+.DS_Store

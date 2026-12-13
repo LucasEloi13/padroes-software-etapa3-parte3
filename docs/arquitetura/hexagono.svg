@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1220" width="1640" height="1220" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <title>Locadora de jogos: arquitetura hexagonal</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .titulo { font-size: 30px; font-weight: 700; fill: #12233d; }
+      .subtitulo { font-size: 17px; fill: #4a5568; }
+      .secao { font-size: 15px; font-weight: 700; fill: #4a5568; }
+      .secao-pequena { font-size: 13px; fill: #6b7280; }
+      .anel { font-size: 16px; font-weight: 700; fill: #2e6295; }
+      .anel-sub { font-size: 13px; fill: #4f6f93; }
+      .core-nome { font-size: 24px; font-weight: 700; fill: #0b4884; }
+      .core-sub { font-size: 14px; fill: #2e6295; }
+      .bloco-nome { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .bloco-texto { font-size: 12.5px; fill: #e6f0fb; }
+      .porta-nome { font-size: 13.5px; font-weight: 700; fill: #2b1d00; }
+      .porta-texto { font-size: 11.5px; fill: #3d2c00; }
+      .adaptador-nome { font-size: 14px; font-weight: 700; fill: #08243f; }
+      .adaptador-texto { font-size: 11.5px; fill: #1f3d5c; }
+      .externo-nome { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .externo-texto { font-size: 12px; fill: #f1f1f1; }
+      .rotulo-seta { font-size: 12px; fill: #4a5568; }
+      .nota { font-size: 16px; fill: #12233d; }
+      .nota-forte { font-size: 16px; fill: #12233d; font-weight: 700; }
+      .legenda { font-size: 14px; fill: #374151; }
+      .linha { stroke: #4a5568; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1640" height="1220" fill="#ffffff"/>
+
+  <!-- Título -->
+  <text class="titulo" x="40" y="58">Locadora de jogos</text>
+  <text class="subtitulo" x="40" y="86">Arquitetura hexagonal (portas e adaptadores)</text>
+
+  <!-- Anel dos adaptadores (hexágono externo) -->
+  <polygon points="820,20 1270,280 1270,800 820,1060 370,800 370,280" fill="#f3f7fc" stroke="#438dd5" stroke-width="3"/>
+  <text class="anel" x="396" y="312">Adaptadores de entrada</text>
+  <text class="anel-sub" x="396" y="332">quem chama o sistema</text>
+  <text class="anel" x="1244" y="312" text-anchor="end">Adaptadores de saída</text>
+  <text class="anel-sub" x="1244" y="332" text-anchor="end">o que o sistema usa</text>
+
+  <!-- Core (hexágono interno) -->
+  <polygon points="820,270 1053.8,405 1053.8,675 820,810 586.2,675 586.2,405" fill="#dceafb" stroke="#1168bd" stroke-width="4"/>
+  <text class="core-nome" x="820" y="330" text-anchor="middle">Core</text>
+  <text class="core-sub" x="820" y="352" text-anchor="middle">regras de negócio, sem tecnologia</text>
+
+  <!-- Serviços de aplicação -->
+  <rect x="680" y="372" width="280" height="96" rx="10" fill="#1168bd" stroke="#0b4884" stroke-width="1.5"/>
+  <text class="bloco-nome" x="820" y="404" text-anchor="middle">Serviços de aplicação</text>
+  <text class="bloco-texto" x="820" y="428" text-anchor="middle">ServicoDeLocacao, ServicoDeJogo,</text>
+  <text class="bloco-texto" x="820" y="446" text-anchor="middle">ServicoDeCliente, ServicoDeConsole...</text>
+
+  <!-- Modelo de domínio -->
+  <rect x="680" y="588" width="280" height="96" rx="10" fill="#1168bd" stroke="#0b4884" stroke-width="1.5"/>
+  <text class="bloco-nome" x="820" y="620" text-anchor="middle">Modelo de domínio</text>
+  <text class="bloco-texto" x="820" y="644" text-anchor="middle">Locacao, ItemLocacao, Jogo, Plataforma,</text>
+  <text class="bloco-texto" x="820" y="662" text-anchor="middle">Cliente, Console, Reserva, Avaliacao</text>
+
+  <!-- Setas dentro do core -->
+  <path class="linha" d="M654 520 C 676 520, 690 500, 702 472" marker-end="url(#seta)"/>
+  <line class="linha" x1="820" y1="468" x2="820" y2="584" marker-end="url(#seta)"/>
+  <text class="rotulo-seta" x="830" y="531">usa</text>
+  <path class="linha" d="M938 472 C 950 500, 964 520, 984 520" marker-end="url(#seta)"/>
+
+  <!-- Portas (na borda do core) -->
+  <rect x="518" y="480" width="136" height="120" rx="10" fill="#f5b841" stroke="#b8862b" stroke-width="2"/>
+  <text class="porta-nome" x="586" y="503" text-anchor="middle">Portas de entrada</text>
+  <text class="porta-texto" x="586" y="524" text-anchor="middle">LocacaoService</text>
+  <text class="porta-texto" x="586" y="540" text-anchor="middle">JogoService</text>
+  <text class="porta-texto" x="586" y="556" text-anchor="middle">ClienteService</text>
+  <text class="porta-texto" x="586" y="578" text-anchor="middle">e mais 3</text>
+
+  <rect x="986" y="480" width="136" height="120" rx="10" fill="#f5b841" stroke="#b8862b" stroke-width="2"/>
+  <text class="porta-nome" x="1054" y="503" text-anchor="middle">Portas de saída</text>
+  <text class="porta-texto" x="1054" y="524" text-anchor="middle">RepositorioDeLocacao</text>
+  <text class="porta-texto" x="1054" y="540" text-anchor="middle">GatewayDePagamento</text>
+  <text class="porta-texto" x="1054" y="556" text-anchor="middle">ServicoDeNotificacao</text>
+  <text class="porta-texto" x="1054" y="578" text-anchor="middle">e mais 8</text>
+
+  <text class="rotulo-seta" x="452" y="428" text-anchor="middle">chamam a porta</text>
+
+  <!-- Adaptadores de entrada -->
+  <rect x="382" y="440" width="110" height="60" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="437" y="465" text-anchor="middle">Controllers</text>
+  <text class="adaptador-texto" x="437" y="483" text-anchor="middle">REST (HTTP)</text>
+
+  <rect x="382" y="515" width="110" height="60" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="437" y="540" text-anchor="middle">Agendador</text>
+  <text class="adaptador-texto" x="437" y="558" text-anchor="middle">todo dia às 9h</text>
+
+  <line class="linha" x1="492" y1="470" x2="516" y2="500" marker-end="url(#seta)"/>
+  <line class="linha" x1="492" y1="545" x2="516" y2="540" marker-end="url(#seta)"/>
+
+  <!-- Adaptadores de saída -->
+  <rect x="1148" y="353" width="110" height="54" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="1203" y="376" text-anchor="middle">Repositórios</text>
+  <text class="adaptador-texto" x="1203" y="393" text-anchor="middle">SQL</text>
+
+  <rect x="1148" y="417" width="110" height="54" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="1203" y="440" text-anchor="middle">Pagamento</text>
+  <text class="adaptador-texto" x="1203" y="457" text-anchor="middle">gateway simulado</text>
+
+  <rect x="1148" y="481" width="110" height="54" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="1203" y="504" text-anchor="middle">E-mail</text>
+  <text class="adaptador-texto" x="1203" y="521" text-anchor="middle">simulado (log)</text>
+
+  <rect x="1148" y="545" width="110" height="54" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="1203" y="568" text-anchor="middle">Compartilhar</text>
+  <text class="adaptador-texto" x="1203" y="585" text-anchor="middle">links de redes</text>
+
+  <rect x="1148" y="609" width="110" height="54" rx="8" fill="#85bbf0" stroke="#5d82a8" stroke-width="1.5"/>
+  <text class="adaptador-nome" x="1203" y="632" text-anchor="middle">Criptografia</text>
+  <text class="adaptador-texto" x="1203" y="649" text-anchor="middle">hash da senha</text>
+
+  <line class="linha" x1="1148" y1="380" x2="1124" y2="492" marker-end="url(#seta)"/>
+  <line class="linha" x1="1148" y1="444" x2="1124" y2="510" marker-end="url(#seta)"/>
+  <line class="linha" x1="1148" y1="508" x2="1124" y2="526" marker-end="url(#seta)"/>
+  <line class="linha" x1="1148" y1="572" x2="1124" y2="554" marker-end="url(#seta)"/>
+  <line class="linha" x1="1148" y1="636" x2="1124" y2="570" marker-end="url(#seta)"/>
+  <text class="rotulo-seta" x="1203" y="686" text-anchor="middle">implementam a porta</text>
+
+
+  <!-- Fora do sistema: quem usa -->
+  <text class="secao" x="40" y="410">Quem usa o sistema</text>
+  <rect x="40" y="440" width="260" height="60" rx="8" fill="#08427b"/>
+  <text class="externo-nome" x="170" y="465" text-anchor="middle">Atendente</text>
+  <text class="externo-texto" x="170" y="484" text-anchor="middle">tela do balcão no navegador</text>
+  <rect x="40" y="515" width="260" height="60" rx="8" fill="#6b7a8f"/>
+  <text class="externo-nome" x="170" y="540" text-anchor="middle">Relógio</text>
+  <text class="externo-texto" x="170" y="559" text-anchor="middle">dispara os lembretes</text>
+  <line class="linha" x1="300" y1="470" x2="378" y2="470" marker-end="url(#seta)"/>
+  <line class="linha" x1="300" y1="545" x2="378" y2="545" marker-end="url(#seta)"/>
+
+  <!-- Fora do sistema: o que o sistema usa -->
+  <text class="secao" x="1350" y="330">Infraestrutura e sistemas externos</text>
+  <rect x="1350" y="353" width="250" height="54" rx="8" fill="#438dd5"/>
+  <text class="externo-nome" x="1475" y="376" text-anchor="middle">Banco de dados</text>
+  <text class="externo-texto" x="1475" y="394" text-anchor="middle">SQLite</text>
+  <rect x="1350" y="417" width="250" height="54" rx="8" fill="#999999"/>
+  <text class="externo-nome" x="1475" y="440" text-anchor="middle">Gateway de pagamento</text>
+  <text class="externo-texto" x="1475" y="458" text-anchor="middle">externo</text>
+  <rect x="1350" y="481" width="250" height="54" rx="8" fill="#999999"/>
+  <text class="externo-nome" x="1475" y="504" text-anchor="middle">Serviço de e-mail</text>
+  <text class="externo-texto" x="1475" y="522" text-anchor="middle">externo</text>
+  <rect x="1350" y="545" width="250" height="54" rx="8" fill="#999999"/>
+  <text class="externo-nome" x="1475" y="568" text-anchor="middle">Redes sociais</text>
+  <text class="externo-texto" x="1475" y="586" text-anchor="middle">Facebook, X, WhatsApp</text>
+  <line class="linha" x1="1258" y1="380" x2="1346" y2="380" marker-end="url(#seta)"/>
+  <line class="linha" x1="1258" y1="444" x2="1346" y2="444" marker-end="url(#seta)"/>
+  <line class="linha" x1="1258" y1="508" x2="1346" y2="508" marker-end="url(#seta)"/>
+  <line class="linha" x1="1258" y1="572" x2="1346" y2="572" marker-end="url(#seta)"/>
+
+  <!-- Legenda e regra de ouro -->
+  <rect x="40" y="1090" width="22" height="16" rx="3" fill="#1168bd"/>
+  <text class="legenda" x="70" y="1103">Core</text>
+  <rect x="130" y="1090" width="22" height="16" rx="3" fill="#f5b841" stroke="#b8862b"/>
+  <text class="legenda" x="160" y="1103">Porta (interface)</text>
+  <rect x="300" y="1090" width="22" height="16" rx="3" fill="#85bbf0" stroke="#5d82a8"/>
+  <text class="legenda" x="330" y="1103">Adaptador (tecnologia trocável)</text>
+  <rect x="560" y="1090" width="22" height="16" rx="3" fill="#999999"/>
+  <text class="legenda" x="590" y="1103">Fora do sistema</text>
+
+  <text class="nota-forte" x="40" y="1148">Regra de ouro: todas as setas da borda apontam para o core.</text>
+  <text class="nota" x="40" y="1172">Os adaptadores conhecem o core, mas o core não conhece nenhum adaptador. Por isso dá para trocar o banco, o e-mail</text>
+  <text class="nota" x="40" y="1196">ou a tela sem mexer nas regras. Nos testes, os adaptadores de saída viram versões em memória e o core nem percebe.</text>
+</svg>

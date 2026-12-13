@@ -1,0 +1,101 @@
+### Roteiro de demonstração (usa os dados iniciais: clientes 1 e 2, jogos 1 a 4, consoles 1 e 2)
+### Suba a API com `uv run python -m locadora` e execute na ordem
+### (VS Code com a extensão REST Client, ou PyCharm). Também dá para testar em http://localhost:8080/docs
+
+### Catálogo
+GET http://localhost:8080/jogos
+
+### Disponibilidade por plataforma (Elden Ring está esgotado no PC)
+GET http://localhost:8080/jogos/4/disponibilidade
+
+### ---------- Etapa 01: casos de uso da locação ----------
+
+### Criar locação (data atual registrada automaticamente)
+POST http://localhost:8080/locacoes
+Content-Type: application/json
+
+{ "clienteId": 1 }
+
+### Adicionar Forza no Xbox por 2 dias
+POST http://localhost:8080/locacoes/1/jogos
+Content-Type: application/json
+
+{ "jogoId": 2, "plataformaId": 1, "dias": 2 }
+
+### Adicionar Minecraft no PC por 10 dias, 2 unidades (desconto de longo prazo)
+POST http://localhost:8080/locacoes/1/jogos
+Content-Type: application/json
+
+{ "jogoId": 3, "plataformaId": 4, "dias": 10, "quantidade": 2 }
+
+### Calcular custo total
+GET http://localhost:8080/locacoes/1/custo
+
+### Remover o Minecraft da locação (o estoque volta)
+DELETE http://localhost:8080/locacoes/1/jogos/3/plataformas/4
+
+### ---------- Etapa 02 ----------
+
+### Custo com resposta em inglês
+GET http://localhost:8080/locacoes/1/custo
+Accept-Language: en
+
+### Pagamento online (State ABERTA -> PAGA, envia o e-mail de confirmação)
+POST http://localhost:8080/locacoes/1/pagamento
+
+### State: depois de paga não aceita jogo novo (erro 422, em espanhol)
+POST http://localhost:8080/locacoes/1/jogos
+Content-Type: application/json
+Accept-Language: es
+
+{ "jogoId": 1, "plataformaId": 2, "dias": 1 }
+
+### Compartilhar a locação em rede social
+POST http://localhost:8080/locacoes/1/compartilhamentos
+Content-Type: application/json
+
+{ "rede": "WHATSAPP" }
+
+### Avaliar um jogo locado (compartilhar=true publica no X)
+POST http://localhost:8080/jogos/2/avaliacoes
+Content-Type: application/json
+
+{ "clienteId": 1, "nota": 5, "comentario": "Muito divertido", "compartilhar": true }
+
+### Ver avaliações e média
+GET http://localhost:8080/jogos/2/avaliacoes
+
+### Reservar jogo esgotado
+POST http://localhost:8080/reservas
+Content-Type: application/json
+
+{ "clienteId": 2, "jogoId": 4, "plataformaId": 4 }
+
+### Repor estoque: o Observer avisa o cliente 2 (ver log [EMAIL])
+POST http://localhost:8080/jogos/4/estoque
+Content-Type: application/json
+
+{ "plataformaId": 4, "quantidade": 2 }
+
+### Lembretes de devolução (o agendador roda todo dia às 9h)
+POST http://localhost:8080/locacoes/lembretes
+
+### Devolver
+POST http://localhost:8080/locacoes/1/devolucao
+
+### ---------- Consoles e conta do cliente ----------
+
+### Cadastrar console
+POST http://localhost:8080/consoles
+Content-Type: application/json
+
+{ "nome": "Nintendo Switch", "precoPorHora": 8.00, "acessorios": ["Joy-Con", "Dock"] }
+
+### Uso do console com acessórios extras, 1h20 = 2 horas cobradas
+POST http://localhost:8080/consoles/1/utilizacoes
+Content-Type: application/json
+
+{ "clienteId": 1, "inicio": "2026-12-15T14:00:00", "fim": "2026-12-15T15:20:00", "extras": ["KINECT", "HEADPHONE"] }
+
+### Conta do cliente (locações + usos de console)
+GET http://localhost:8080/clientes/1/conta

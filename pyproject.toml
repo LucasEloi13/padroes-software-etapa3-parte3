@@ -1,0 +1,20 @@
+[project]
+name = "locadora-jogos"
+version = "1.0.0"
+description = "Locadora de jogos digitais com arquitetura hexagonal"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "sqlalchemy>=2.0",
+    "bcrypt>=4.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx2>=2.18.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
